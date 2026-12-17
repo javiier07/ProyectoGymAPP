@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymAPP — Seleccionar Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="perfil2.css">
+</head>
+<body onload="obtenerPerfiles()">
+    <header class="header">
+        <div class="brand">
+            <span class="brand-tag">GIMNASIO &amp; NUTRICIÓN</span>
+            <h1>GymAPP</h1>
+        </div>
+        <p class="header-sub">Selecciona un perfil para ingresar tu PIN</p>
+        <nav class="nav">
+            <button type="button" class="btn-primario" onclick="abrirModalCrearPerfil()">
+                + Nuevo perfil
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section aria-label="Perfiles disponibles">
+            <div class="card-header-flex">
+                <h2 class="section-title">Perfiles</h2>
+            </div>
+            <div id="lista-perfiles" class="grid-perfiles">
+                <p id="estado-carga" class="estado-texto">Cargando perfiles...</p>
+            </div>
+        </section>
+
+        <!-- Modal para validar PIN de un perfil existente -->
+        <section id="panel-login" class="panel-login oculto" aria-label="Validación de PIN">
+            <div class="card-login">
+                <div class="login-perfil-header">
+                    <div id="avatar-login" class="avatar-circulo">ED</div>
+                    <div>
+                        <h2 id="titulo-perfil">Ingresar PIN</h2>
+                        <p id="subtitulo-perfil" class="texto-muted"></p>
+                    </div>
+                </div>
+
+                <form id="form-login" onsubmit="iniciarSesion(event)">
+                    <input type="hidden" id="login-perfil-codigo" name="perfilCodigo">
+
+                    <div>
+                        <label for="login-pin">PIN de acceso</label>
+                        <input
+                            type="password"
+                            id="login-pin"
+                            name="pin"
+                            inputmode="numeric"
+                            autocomplete="current-password"
+                            placeholder="Ingresa tu PIN"
+                            required
+                        >
+                    </div>
+
+                    <p id="mensaje-error" class="mensaje-error oculto"></p>
+
+                    <div class="acciones-login">
+                        <button type="submit" id="btn-ingresar" class="btn-primario">Entrar</button>
+                        <button
+                            type="button"
+                            id="btn-cancelar"
+                            class="btn-secundario"
+                            onclick="cancelarSeleccionPerfil()"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Modal para crear un nuevo perfil conectado al backend -->
+        <section id="modal-crear-perfil" class="panel-login oculto" aria-label="Crear nuevo perfil">
+            <div class="card-login modal-perfil-ancho">
+                <div class="login-perfil-header">
+                    <div class="avatar-circulo perfil-3">+</div>
+                    <div>
+                        <h2>Crear nuevo perfil</h2>
+                        <p class="texto-muted">Configura datos básicos y metas diarias</p>
+                    </div>
+                </div>
+
+                <form id="form-crear-perfil" onsubmit="crearUsuario(event)" class="form-crear-perfil-grid">
+                    <div>
+                        <label for="nuevo-perfil-codigo">Código de perfil</label>
+                        <input
+                            type="text"
+                            id="nuevo-perfil-codigo"
+                            name="perfilCodigo"
+                            placeholder="Ej: perfil3"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-pin">PIN de acceso</label>
+                        <input
+                            type="password"
+                            id="nuevo-pin"
+                            name="pin"
+                            inputmode="numeric"
+                            minlength="4"
+                            placeholder="Ej: 1234"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-nombre">Nombre</label>
+                        <input
+                            type="text"
+                            id="nuevo-nombre"
+                            name="nombre"
+                            placeholder="Ej: Carlos"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-apodo">Apodo</label>
+                        <input
+                            type="text"
+                            id="nuevo-apodo"
+                            name="apodo"
+                            placeholder="Ej: Carlitos"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-peso">Peso (kg)</label>
+                        <input
+                            type="number"
+                            id="nuevo-peso"
+                            name="pesoKg"
+                            step="0.1"
+                            min="20"
+                            max="300"
+                            placeholder="70.0"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-dias-semana">Meta días / semana</label>
+                        <input
+                            type="number"
+                            id="nuevo-dias-semana"
+                            name="metaDiasSemana"
+                            min="1"
+                            max="7"
+                            value="4"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-kcal">Objetivo Kcal</label>
+                        <input
+                            type="number"
+                            id="nuevo-kcal"
+                            name="objetivoKcal"
+                            min="500"
+                            max="10000"
+                            value="2000"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-proteina">Meta Proteína (g)</label>
+                        <input
+                            type="number"
+                            id="nuevo-proteina"
+                            name="metaProteinaG"
+                            min="0"
+                            max="1000"
+                            value="150"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-carbos">Meta Carbos (g)</label>
+                        <input
+                            type="number"
+                            id="nuevo-carbos"
+                            name="metaCarbosG"
+                            min="0"
+                            max="1500"
+                            value="200"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="nuevo-grasas">Meta Grasas (g)</label>
+                        <input
+                            type="number"
+                            id="nuevo-grasas"
+                            name="metaGrasasG"
+                            min="0"
+                            max="500"
+                            value="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-span-2">
+                        <label for="nuevo-estado">Estado</label>
+                        <select id="nuevo-estado" name="estado">
+                            <option value="activo" selected>Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <p id="mensaje-error-crear-perfil" class="mensaje-error campo-span-2 oculto"></p>
+
+                    <div class="acciones-login campo-span-2">
+                        <button type="submit" id="btn-guardar-perfil" class="btn-primario">
+                            Guardar perfil
+                        </button>
+                        <button
+                            type="button"
+                            class="btn-secundario"
+                            onclick="cerrarModalCrearPerfil()"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

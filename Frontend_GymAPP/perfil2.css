@@ -1,0 +1,302 @@
+/* ==========================================================================
+   GymAPP — Hoja de Estilo Propia para Perfil 2
+   Paleta: Vinho (#7a1734), Carmim (#da849b), Carmim claro (#f3e7ea),
+           Verde amarelado (#c7d784), Cinza alaranjado (#e4dac6)
+   ========================================================================== */
+
+body[data-perfil="perfil2"] {
+    --bg-main: #13090d;
+    --bg-elevated: #1a0c12;
+    --bg-card: #221018;
+    --bg-card-hover: #2e1621;
+    --bg-input: #10070b;
+
+    --text-main: #f3e7ea;
+    --text-muted: #e4dac6;
+    --text-dim: #b99aa3;
+
+    --accent: #da849b;
+    --accent-secondary: #c7d784;
+    --accent-hover: #7a1734;
+    --accent-soft: rgba(218, 132, 155, 0.18);
+
+    --green: #c7d784;
+    --green-soft: rgba(199, 215, 132, 0.18);
+    --red: #7a1734;
+    --red-soft: rgba(122, 23, 52, 0.34);
+    --blue: #e4dac6;
+    --blue-soft: rgba(228, 218, 198, 0.16);
+    --amber: #c7d784;
+
+    --border: #3b1927;
+    --border-strong: #5c263d;
+    --shadow-card: 0 12px 28px rgba(10, 3, 6, 0.55);
+    --shadow-accent: 0 8px 22px rgba(122, 23, 52, 0.45);
+}
+
+body[data-perfil="perfil2"] {
+    background-image:
+        radial-gradient(circle at 14% 0%, rgba(122, 23, 52, 0.28), transparent 44%),
+        radial-gradient(circle at 88% 10%, rgba(218, 132, 155, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(199, 215, 132, 0.08), transparent 45%);
+}
+
+body[data-perfil="perfil2"] .header {
+    background-color: rgba(22, 10, 15, 0.94);
+    border-bottom-color: var(--border-strong);
+}
+
+body[data-perfil="perfil2"] .header::after {
+    background: linear-gradient(90deg, #7a1734, #da849b, #c7d784, transparent 90%);
+}
+
+body[data-perfil="perfil2"] .brand-tag {
+    color: #c7d784;
+}
+
+body[data-perfil="perfil2"] .brand h1 {
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .header-sub strong,
+body[data-perfil="perfil2"] .resumen-macros-dia strong {
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .btn-primario {
+    background: linear-gradient(135deg, #7a1734 0%, #da849b 100%);
+    color: #f3e7ea;
+    border-color: rgba(243, 231, 234, 0.2);
+}
+
+body[data-perfil="perfil2"] .btn-primario:hover:not(:disabled) {
+    background: linear-gradient(135deg, #da849b 0%, #c7d784 100%);
+    color: #13090d;
+}
+
+body[data-perfil="perfil2"] .btn-secundario:hover:not(:disabled) {
+    border-color: #da849b;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .btn-borrar {
+    background-color: rgba(122, 23, 52, 0.35);
+    border-color: #7a1734;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .btn-borrar:hover:not(:disabled) {
+    background-color: #7a1734;
+    border-color: #da849b;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .card-perfil::before {
+    background: linear-gradient(90deg, #7a1734, #da849b, #c7d784);
+}
+
+body[data-perfil="perfil2"] .perfil-codigo {
+    color: #f3e7ea;
+    background-color: rgba(122, 23, 52, 0.45);
+    border-color: rgba(218, 132, 155, 0.45);
+}
+
+body[data-perfil="perfil2"] .avatar-circulo,
+.card-perfil[data-perfil="perfil2"] .avatar-circulo,
+.card-perfil[data-codigo="perfil2"] .avatar-circulo,
+#panel-login[data-perfil="perfil2"] #avatar-login,
+#panel-login[data-codigo="perfil2"] #avatar-login,
+#avatar-login.perfil-2,
+.avatar-perfil-2 {
+    background: linear-gradient(135deg, #7a1734, #da849b);
+    border: 2px solid #f3e7ea;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .card-kpi {
+    border-top-color: #da849b;
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(2) {
+    border-top-color: #c7d784;
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(3) {
+    border-top-color: #e4dac6;
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(4) {
+    border-top-color: #da849b;
+}
+
+body[data-perfil="perfil2"] .barra-relleno,
+body[data-perfil="perfil2"] [class*="barra-fill"],
+body[data-perfil="perfil2"] [class*="progress-fill"],
+body[data-perfil="perfil2"] [class*="barra-bar"] {
+    background: linear-gradient(90deg, #7a1734, #da849b);
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(2) .barra-relleno {
+    background: linear-gradient(90deg, #7a1734, #c7d784);
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(3) .barra-relleno {
+    background: linear-gradient(90deg, #da849b, #e4dac6);
+}
+
+body[data-perfil="perfil2"] .card-kpi:nth-child(4) .barra-relleno {
+    background: linear-gradient(90deg, #7a1734, #e4dac6);
+}
+
+body[data-perfil="perfil2"] .dia-verde,
+body[data-perfil="perfil2"] .btn-estado.verde {
+    background-color: rgba(199, 215, 132, 0.18);
+    border-color: #c7d784;
+    color: #c7d784;
+}
+
+body[data-perfil="perfil2"] .btn-estado.verde:hover:not(:disabled) {
+    background-color: #c7d784;
+    color: #13090d;
+}
+
+body[data-perfil="perfil2"] .dia-rojo,
+body[data-perfil="perfil2"] .btn-estado.rojo {
+    background-color: rgba(122, 23, 52, 0.36);
+    border-color: #da849b;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .btn-estado.rojo:hover:not(:disabled) {
+    background-color: #7a1734;
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .dia-azul,
+body[data-perfil="perfil2"] .btn-estado.azul {
+    background-color: rgba(228, 218, 198, 0.16);
+    border-color: #e4dac6;
+    color: #e4dac6;
+}
+
+body[data-perfil="perfil2"] .btn-estado.azul:hover:not(:disabled) {
+    background-color: #e4dac6;
+    color: #13090d;
+}
+
+body[data-perfil="perfil2"] .chip-checkbox:has(input:checked) {
+    border-color: #da849b;
+    background-color: rgba(122, 23, 52, 0.35);
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .punto.verde { background-color: #c7d784; }
+body[data-perfil="perfil2"] .punto.rojo  { background-color: #da849b; }
+body[data-perfil="perfil2"] .punto.azul  { background-color: #e4dac6; }
+
+/* ==========================================================================
+   SIMETRÍA DE COLUMNAS EN PANEL GENERAL & BARRAS DE MACROS
+   ========================================================================== */
+
+.panel-grid {
+    align-items: stretch;
+}
+
+.panel-grid > section,
+.panel-grid > article,
+.panel-macros,
+.card-macros {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+}
+
+/* Barras de macronutrientes más visibles y simétricas */
+.panel-grid .barra-fondo,
+.panel-grid [class*="barra-track"],
+.panel-grid [class*="progress-track"],
+.panel-grid [class*="barra-bg"],
+.card-macros .barra-fondo,
+.card-macros [class*="barra-track"],
+.card-macros [class*="progress-track"],
+.card-macros [class*="barra-bg"] {
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    margin-top: 0.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.panel-grid .barra-relleno,
+.panel-grid [class*="barra-fill"],
+.panel-grid [class*="progress-fill"],
+.panel-grid [class*="barra-bar"],
+.card-macros .barra-relleno,
+.card-macros [class*="barra-fill"],
+.card-macros [class*="progress-fill"],
+.card-macros [class*="barra-bar"] {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+}
+
+/* ==========================================================================
+   PERFIL 2 — TARJETA DE MACROS Y BARRAS CON SU PALETA
+   ========================================================================== */
+
+body[data-perfil="perfil2"] .panel-grid > section:first-child,
+body[data-perfil="perfil2"] .panel-grid > article:first-child,
+body[data-perfil="perfil2"] .card-macros {
+    background-color: #221018;
+    border-color: #5c263d;
+}
+
+body[data-perfil="perfil2"] .panel-grid > *:first-child .barra-fondo,
+body[data-perfil="perfil2"] .panel-grid > *:first-child [class*="barra"],
+body[data-perfil="perfil2"] .panel-grid > *:first-child [class*="progress"] {
+    background-color: #10070b;
+    border-color: #5c263d;
+}
+
+/* Calorías: Vinho -> Carmim */
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(1) .barra-relleno,
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(1) [class*="fill"] {
+    background: linear-gradient(90deg, #7a1734, #da849b);
+}
+
+/* Proteína: Vinho -> Verde amarelado */
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(2) .barra-relleno,
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(2) [class*="fill"] {
+    background: linear-gradient(90deg, #7a1734, #c7d784);
+}
+
+/* Carbohidratos: Carmim -> Cinza alaranjado */
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(3) .barra-relleno,
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(3) [class*="fill"] {
+    background: linear-gradient(90deg, #da849b, #e4dac6);
+}
+
+/* Grasas: Vinho -> Cinza alaranjado */
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(4) .barra-relleno,
+body[data-perfil="perfil2"] .panel-grid > *:first-child > div:nth-of-type(4) [class*="fill"] {
+    background: linear-gradient(90deg, #7a1734, #e4dac6);
+}
+
+body[data-perfil="perfil2"] .resumen-perfil-grid {
+    border-bottom-color: #5c263d;
+}
+
+body[data-perfil="perfil2"] .dato-perfil-item {
+    background-color: #10070b;
+    border-color: #3b1927;
+}
+
+body[data-perfil="perfil2"] .dato-perfil-item strong {
+    color: #f3e7ea;
+}
+
+body[data-perfil="perfil2"] .resumen-titulo strong {
+    color: #da849b;
+}

@@ -1,0 +1,1118 @@
+/* ==========================================================================
+   GymAPP — Tema Principal de Gimnasio (Actitud, Contraste y Rendimiento)
+   ========================================================================== */
+
+:root {
+    --bg-main: #0b0c0e;
+    --bg-elevated: #111318;
+    --bg-card: #16181f;
+    --bg-card-hover: #1e212b;
+    --bg-input: #0e1015;
+
+    --text-main: #f4f4f6;
+    --text-muted: #a1a1aa;
+    --text-dim: #71717a;
+
+    --accent: #e11d48;
+    --accent-secondary: #f97316;
+    --accent-hover: #be123c;
+    --accent-soft: rgba(225, 29, 72, 0.16);
+
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.16);
+    --amber: #f59e0b;
+
+    --border: #272a34;
+    --border-strong: #383d4d;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.42);
+    --shadow-accent: 0 8px 22px rgba(225, 29, 72, 0.28);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Barlow Semi Condensed", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.08), transparent 38%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 100%);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.mb-seccion {
+    margin-bottom: 1.6rem;
+}
+
+.texto-muted {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.estado-texto {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 1.75rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   HEADER & NAVEGACIÓN
+   ========================================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 0.95rem 2rem;
+    background-color: rgba(14, 16, 22, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary), transparent 85%);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+}
+
+.brand-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+}
+
+.brand h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.header-sub {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+}
+
+.header-sub strong {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav a:hover {
+    color: #ffffff;
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   CONTENEDOR & TARJETAS BASE
+   ========================================================================== */
+
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.25rem;
+}
+
+.section-title,
+h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.card-kpi,
+.card-calendario,
+.card-form,
+.card-tabla,
+.card-perfil,
+.card-macros {
+    position: relative;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.card-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.card-header-flex h2 {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+
+button {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.62rem 1.05rem;
+    cursor: pointer;
+    color: var(--text-main);
+    background-color: #232732;
+    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--border-strong);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primario {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+    color: #ffffff;
+    box-shadow: var(--shadow-accent);
+}
+
+.btn-primario:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 26px rgba(225, 29, 72, 0.4);
+}
+
+.btn-secundario {
+    background-color: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-main);
+}
+
+.btn-secundario:hover:not(:disabled) {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+}
+
+.btn-borrar {
+    background-color: var(--red-soft);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+}
+
+.btn-borrar:hover:not(:disabled) {
+    background-color: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   INDEX: PERFILES Y MODALES (LOGIN PIN + CREAR PERFIL)
+   ========================================================================== */
+
+.grid-perfiles,
+.perfiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 1.3rem;
+}
+
+.grid-perfiles:has(#estado-carga) {
+    display: block;
+}
+
+.card-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.8rem;
+    padding: 1.85rem 1.3rem;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.card-perfil::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    opacity: 0.75;
+    transition: opacity 0.18s ease;
+}
+
+.card-perfil:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.card-perfil:hover::before {
+    opacity: 1;
+}
+
+.card-perfil h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.perfil-codigo {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    background-color: rgba(249, 115, 22, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+}
+
+.avatar-circulo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease;
+}
+
+.card-perfil:hover .avatar-circulo {
+    transform: scale(1.06);
+}
+
+.card-perfil:nth-child(2) .avatar-circulo {
+    background: linear-gradient(135deg, #7a1734, #da849b);
+    color: #f3e7ea;
+}
+
+.card-perfil:nth-child(3) .avatar-circulo {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #111113;
+}
+
+/* Overlay de modales */
+.panel-login {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.card-login {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72);
+    animation: modalEntrada 0.18s ease-out;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-perfil-ancho {
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.login-perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-bottom: 1.3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.login-perfil-header .avatar-circulo {
+    width: 54px;
+    height: 54px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.login-perfil-header h2 {
+    margin-bottom: 0.1rem;
+}
+
+#form-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#login-pin {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.4em;
+}
+
+#nuevo-pin {
+    text-align: left;
+    letter-spacing: 0.12em;
+}
+
+.form-crear-perfil-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+}
+
+@media (max-width: 560px) {
+    .form-crear-perfil-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.acciones-login {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 0.25rem;
+}
+
+.acciones-login button {
+    flex: 1;
+}
+
+.mensaje-error {
+    color: #fca5a5;
+    background-color: var(--red-soft);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   PANEL GENERAL: KPIs Y BARRAS DE MACROS
+   ========================================================================== */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 1.2rem;
+}
+
+.card-kpi {
+    border-top: 3px solid var(--accent);
+}
+
+.card-kpi:nth-child(2) {
+    border-top-color: var(--green);
+}
+
+.card-kpi:nth-child(3) {
+    border-top-color: var(--amber);
+}
+
+.card-kpi:nth-child(4) {
+    border-top-color: var(--blue);
+}
+
+.card-kpi:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+}
+
+.kpi-titulo {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.kpi-valor {
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.8rem;
+}
+
+.barra-fondo,
+[class*="barra-track"],
+[class*="progress-track"],
+[class*="barra-bg"] {
+    width: 100%;
+    height: 11px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.barra-relleno,
+[class*="barra-fill"],
+[class*="progress-fill"],
+[class*="barra-bar"] {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    transition: width 0.35s ease;
+}
+
+.card-kpi:nth-child(2) .barra-relleno {
+    background: linear-gradient(90deg, #16a34a, var(--green));
+}
+
+.card-kpi:nth-child(3) .barra-relleno {
+    background: linear-gradient(90deg, #d97706, var(--amber));
+}
+
+.card-kpi:nth-child(4) .barra-relleno {
+    background: linear-gradient(90deg, #0284c7, var(--blue));
+}
+
+/* ==========================================================================
+   CALENDARIO MENSUAL
+   ========================================================================== */
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: minmax(310px, 1fr) minmax(330px, 1.15fr);
+    gap: 1.35rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.controles-mes {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--bg-input);
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.controles-mes span {
+    min-width: 122px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.btn-mes {
+    padding: 0.32rem 0.68rem;
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-strong);
+}
+
+.calendario-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.35rem;
+    text-align: center;
+    margin-bottom: 0.45rem;
+}
+
+.calendario-dias-semana span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+}
+
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.4rem;
+}
+
+.dia-celda {
+    aspect-ratio: 1 / 1;
+    min-height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 800;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    user-select: none;
+    transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.dia-vacio {
+    background: transparent;
+    border-color: transparent;
+}
+
+.dia-clickable {
+    cursor: pointer;
+}
+
+.dia-clickable:hover {
+    transform: scale(1.04);
+    border-color: var(--accent);
+}
+
+.dia-verde {
+    background-color: var(--green-soft);
+    border-color: var(--green);
+    color: #86efac;
+}
+
+.dia-rojo {
+    background-color: var(--red-soft);
+    border-color: var(--red);
+    color: #fca5a5;
+}
+
+.dia-azul {
+    background-color: var(--blue-soft);
+    border-color: var(--blue);
+    color: #7dd3fc;
+}
+
+.dia-seleccionado {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.leyenda-calendario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.05rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.leyenda-calendario span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.punto.verde { background-color: var(--green); }
+.punto.rojo  { background-color: var(--red); }
+.punto.azul  { background-color: var(--blue); }
+
+/* ==========================================================================
+   FORMULARIOS, BOTONES DE ESTADO Y CHIPS DE ENFOQUE
+   ========================================================================== */
+
+.botones-estado-dia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+@media (max-width: 560px) {
+    .botones-estado-dia {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn-estado.verde {
+    background-color: var(--green-soft);
+    border-color: rgba(34, 197, 94, 0.55);
+    color: #86efac;
+}
+
+.btn-estado.verde:hover:not(:disabled) {
+    background-color: var(--green);
+    color: #09160d;
+}
+
+.btn-estado.rojo {
+    background-color: var(--red-soft);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+}
+
+.btn-estado.rojo:hover:not(:disabled) {
+    background-color: var(--red);
+    color: #ffffff;
+}
+
+.btn-estado.azul {
+    background-color: var(--blue-soft);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #7dd3fc;
+}
+
+.btn-estado.azul:hover:not(:disabled) {
+    background-color: var(--blue);
+    color: #07131a;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem 1.05rem;
+}
+
+@media (max-width: 600px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+}
+
+.campo-span-2 {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 0.68rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.grid-enfoques {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 0.5rem;
+}
+
+.chip-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0;
+    padding: 0.52rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-checkbox input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--accent);
+}
+
+.chip-checkbox:has(input:checked) {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: #ffffff;
+}
+
+.acciones-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+/* ==========================================================================
+   RESUMEN DE MACROS Y TABLAS
+   ========================================================================== */
+
+.resumen-macros-dia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.resumen-macros-dia span {
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.resumen-macros-dia strong {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.tabla-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+thead {
+    background-color: var(--bg-elevated);
+    border-bottom: 2px solid var(--border-strong);
+}
+
+th {
+    padding: 0.85rem 0.95rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+td {
+    padding: 0.8rem 0.95rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background-color: var(--bg-card-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td button {
+    padding: 0.36rem 0.68rem;
+    font-size: 0.78rem;
+    margin-right: 0.35rem;
+}
+
+td button:last-child {
+    margin-right: 0;
+}
+
+/* ==========================================================================
+   SIMETRÍA DE COLUMNAS EN PANEL GENERAL & BARRAS DE MACROS
+   ========================================================================== */
+
+.panel-grid {
+    align-items: stretch;
+}
+
+.panel-grid > section,
+.panel-grid > article,
+.panel-macros,
+.card-macros {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+}
+
+/* Barras de macronutrientes más visibles y simétricas */
+.panel-grid .barra-fondo,
+.panel-grid [class*="barra-track"],
+.panel-grid [class*="progress-track"],
+.panel-grid [class*="barra-bg"],
+.card-macros .barra-fondo,
+.card-macros [class*="barra-track"],
+.card-macros [class*="progress-track"],
+.card-macros [class*="barra-bg"] {
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    margin-top: 0.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.panel-grid .barra-relleno,
+.panel-grid [class*="barra-fill"],
+.panel-grid [class*="progress-fill"],
+.panel-grid [class*="barra-bar"],
+.card-macros .barra-relleno,
+.card-macros [class*="barra-fill"],
+.card-macros [class*="progress-fill"],
+.card-macros [class*="barra-bar"] {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+}
+
+/* ==========================================================================
+   MACRONUTRIENTES DEL DÍA SIMÉTRICO AL CALENDARIO
+   ========================================================================== */
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+@media (max-width: 900px) {
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Hace que la columna izquierda de macros tenga la misma caja que el calendario */
+.panel-grid > section:first-child,
+.panel-grid > article:first-child,
+.panel-macros,
+.card-macros {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.15rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    min-height: 100%;
+}
+
+/* ==========================================================================
+   BARRAS DE MACROS LIMPIAS (SIN AFECTAR SVG / CANVAS / CÍRCULOS)
+   ========================================================================== */
+
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-fondo"],
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-track"],
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="progress-track"],
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-bg"],
+.card-macros :not(svg):not(canvas)[class*="barra-fondo"],
+.card-macros :not(svg):not(canvas)[class*="barra-track"],
+.card-macros :not(svg):not(canvas)[class*="progress-track"],
+.card-macros :not(svg):not(canvas)[class*="barra-bg"] {
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    margin-top: 0.45rem;
+    margin-bottom: 1.1rem;
+    overflow: hidden;
+}
+
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-relleno"],
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-fill"],
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="progress-fill"] {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+}
+
+/* ==========================================================================
+   DATOS DEL PERFIL DENTRO DE LA TARJETA DE MACROS
+   ========================================================================== */
+
+.resumen-perfil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 0.65rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.dato-perfil-item {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.dato-perfil-item span {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+}
+
+.dato-perfil-item strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.resumen-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.resumen-titulo {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.resumen-titulo strong {
+    color: var(--accent);
+    margin-left: 0.25rem;
+}
+
+.seccion-macros-bloque {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-top: 0.65rem;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymAPP — Catálogo de Comidas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="perfil2.css">
+</head>
+<body onload="iniciarVistaComidas()">
+    <header class="header">
+        <div class="brand">
+            <span class="brand-tag">GIMNASIO &amp; NUTRICIÓN</span>
+            <h1>GymAPP</h1>
+        </div>
+        <p class="header-sub">Perfil activo: <strong id="nombrePerfilActivo">-</strong></p>
+        <nav class="nav">
+            <a href="panelGeneral.html">Panel General</a>
+            <a href="asistencias.html">Asistencias</a>
+            <a href="comidas.html">Comidas</a>
+            <a href="registroComida.html">Registro Comida</a>
+            <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card-form mb-seccion">
+            <h2>Crear / Editar alimento</h2>
+            <form id="formComida" onsubmit="guardarComida(event)">
+                <div>
+                    <label for="comidaCodigo">Código único</label>
+                    <input type="text" id="comidaCodigo" placeholder="POLLO01" required>
+                </div>
+
+                <div>
+                    <label for="comidaNombre">Nombre del alimento</label>
+                    <input type="text" id="comidaNombre" placeholder="Pechuga de pollo" required>
+                </div>
+
+                <div>
+                    <label for="comidaCategoria">Categoría</label>
+                    <select id="comidaCategoria">
+                        <option value="proteina">Proteína</option>
+                        <option value="carbohidrato">Carbohidrato</option>
+                        <option value="grasa">Grasa</option>
+                        <option value="lacteo">Lácteo</option>
+                        <option value="fruta_verdura">Fruta / Verdura</option>
+                        <option value="mixto" selected>Mixto</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="comidaAlcance">Disponible para</label>
+                    <select id="comidaAlcance">
+                        <option value="compartido" selected>Compartido</option>
+                        <option value="propio">Solo mi perfil</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="comidaPorcion">Porción base (g)</label>
+                    <input type="number" id="comidaPorcion" min="1" step="1" value="100" required>
+                </div>
+
+                <div>
+                    <label for="comidaKcal">Kcal por base</label>
+                    <input type="number" id="comidaKcal" min="0" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="comidaProteina">Proteína (g)</label>
+                    <input type="number" id="comidaProteina" min="0" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="comidaCarbos">Carbohidratos (g)</label>
+                    <input type="number" id="comidaCarbos" min="0" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="comidaGrasas">Grasas (g)</label>
+                    <input type="number" id="comidaGrasas" min="0" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="comidaEsCrudo">
+                        <input type="checkbox" id="comidaEsCrudo">
+                        Pesado en crudo
+                    </label>
+                </div>
+
+                <div class="acciones-form">
+                    <button type="submit" id="btnGuardarComida" class="btn-primario">Guardar alimento</button>
+                    <button type="button" class="btn-secundario" onclick="resetFormComida()">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card-tabla">
+            <div class="card-header-flex">
+                <h2>Alimentos del catálogo</h2>
+                <span id="avisoPermisoBorrar" class="texto-muted"></span>
+            </div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Base</th>
+                            <th>Kcal</th>
+                            <th>Proteína</th>
+                            <th>Carbos</th>
+                            <th>Grasas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaComidasBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="comidas.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymAPP — Panel General</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="perfil2.css">
+</head>
+<body onload="cargarPanelGeneral()">
+    <header class="header">
+        <div class="brand">
+            <span class="brand-tag">GIMNASIO &amp; NUTRICIÓN</span>
+            <h1>GymAPP</h1>
+        </div>
+        <p class="header-sub">Perfil activo: <strong id="nombrePerfilActivo">-</strong></p>
+        <nav class="nav">
+            <a href="panelGeneral.html">Panel General</a>
+            <a href="asistencias.html">Asistencias</a>
+            <a href="comidas.html">Comidas</a>
+            <a href="registroComida.html">Registro Comida</a>
+            <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="panel-grid">
+            <!-- Resumen del perfil + Macronutrientes del día en barras -->
+            <article class="card-progreso">
+                <div class="resumen-banner">
+                    <p class="resumen-titulo">ESTE ES TU RESUMEN <strong id="resumen-perfil-nombre">-</strong></p>
+                    <span class="texto-muted" id="fechaHoyLabel">-</span>
+                </div>
+
+                <!-- Datos del perfil -->
+                <div id="resumen-perfil-panel" class="resumen-perfil-grid">
+                    <div class="dato-perfil-item">
+                        <span>Perfil</span>
+                        <strong id="perfil-nombre-dato">-</strong>
+                    </div>
+                    <div class="dato-perfil-item">
+                        <span>Peso</span>
+                        <strong id="perfil-peso-dato">-</strong>
+                    </div>
+                    <div class="dato-perfil-item">
+                        <span>Días entreno</span>
+                        <strong id="perfil-dias-entreno-dato">-</strong>
+                    </div>
+                    <div class="dato-perfil-item">
+                        <span>Días no entreno</span>
+                        <strong id="perfil-dias-descanso-dato">-</strong>
+                    </div>
+                </div>
+
+                <div class="seccion-macros-bloque">
+                    <div class="card-header-flex">
+                        <h2>Macronutrientes del día</h2>
+                    </div>
+
+                    <div class="lista-barras">
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Calorías</span>
+                                <strong id="kpiKcalHoy">0 / 0 kcal (0%)</strong>
+                            </div>
+                            <div class="barra-track">
+                                <div class="barra-fill fill-kcal" id="barraKcal" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Proteína</span>
+                                <strong id="kpiProteinaHoy">0 / 0g (0%)</strong>
+                            </div>
+                            <div class="barra-track">
+                                <div class="barra-fill fill-proteina" id="barraProteina" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Carbohidratos</span>
+                                <strong id="kpiCarbosHoy">0 / 0g (0%)</strong>
+                            </div>
+                            <div class="barra-track">
+                                <div class="barra-fill fill-carbos" id="barraCarbos" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="barra-item">
+                            <div class="barra-info">
+                                <span>Grasas</span>
+                                <strong id="kpiGrasasHoy">0 / 0g (0%)</strong>
+                            </div>
+                            <div class="barra-track">
+                                <div class="barra-fill fill-grasas" id="barraGrasas" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Resumen del calendario de entrenos -->
+            <article class="card-calendario">
+                <div class="card-header-flex">
+                    <div>
+                        <h2>Calendario de entrenos</h2>
+                        <p class="texto-muted">Entrenos registrados: <strong id="kpiTotalEntrenos">0</strong></p>
+                    </div>
+                    <div class="controles-mes">
+                        <button type="button" class="btn-mes" onclick="cambiarMesCalendario(-1)">&lt;</button>
+                        <span id="tituloMesCalendario">-</span>
+                        <button type="button" class="btn-mes" onclick="cambiarMesCalendario(1)">&gt;</button>
+                    </div>
+                </div>
+
+                <div class="calendario-dias-semana">
+                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                </div>
+                <div id="gridCalendarioAsistencias" class="calendario-grid"></div>
+
+                <div class="leyenda-calendario">
+                    <span><i class="punto verde"></i> Asistió</span>
+                    <span><i class="punto rojo"></i> No asistió</span>
+                    <span><i class="punto azul"></i> Día de descanso</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="panelGeneral.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
