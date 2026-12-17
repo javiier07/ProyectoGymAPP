@@ -1,4 +1,11 @@
-const API_BASE = 'http://localhost:3000/api';
+const URL_API_LOCAL = 'http://localhost:3000/api';
+const URL_API_PRODUCCION = 'https://proyectogymapp.onrender.com/api';
+
+const ES_LOCAL =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+
+const API_BASE = ES_LOCAL ? URL_API_LOCAL : URL_API_PRODUCCION;
 const CLAVE_SESION = 'gymappPerfilActivo';
 
 function guardarSesion(usuario) {
