@@ -1,37 +1,45 @@
 /* ==========================================================================
-   GymAPP — Tema Principal de Gimnasio (Actitud, Contraste y Rendimiento)
+   GymAPP — Titan Volt Theme (Alto Contraste, Rendimiento y Precisión)
    ========================================================================== */
 
 :root {
-    --bg-main: #0b0c0e;
-    --bg-elevated: #111318;
-    --bg-card: #16181f;
-    --bg-card-hover: #1e212b;
-    --bg-input: #0e1015;
+    /* Superficies (Carbono y Acero) */
+    --bg-main: #070a0f;
+    --bg-elevated: #0d121a;
+    --bg-card: #121822;
+    --bg-card-hover: #192230;
+    --bg-input: #090d14;
 
-    --text-main: #f4f4f6;
-    --text-muted: #a1a1aa;
-    --text-dim: #71717a;
+    /* Tipografía */
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
 
-    --accent: #e11d48;
-    --accent-secondary: #f97316;
-    --accent-hover: #be123c;
-    --accent-soft: rgba(225, 29, 72, 0.16);
+    /* Acentos principales (Volt Lime + Cobre Atlético) */
+    --accent: #a3e635;
+    --accent-secondary: #f59e0b;
+    --accent-hover: #84cc16;
+    --accent-soft: rgba(163, 230, 53, 0.14);
+    --accent-ink: #071102;
 
-    --green: #22c55e;
-    --green-soft: rgba(34, 197, 94, 0.16);
-    --red: #ef4444;
-    --red-soft: rgba(239, 68, 68, 0.16);
-    --blue: #38bdf8;
-    --blue-soft: rgba(56, 189, 248, 0.16);
+    /* Semántica de entrenamiento y macros */
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.16);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.16);
+    --blue: #06b6d4;
+    --blue-soft: rgba(6, 182, 212, 0.16);
     --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --violet: #8b5cf6;
 
-    --border: #272a34;
-    --border-strong: #383d4d;
+    /* Bordes, radios y sombras */
+    --border: #1e293b;
+    --border-strong: #334155;
     --radius: 14px;
     --radius-sm: 8px;
-    --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.42);
-    --shadow-accent: 0 8px 22px rgba(225, 29, 72, 0.28);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.52);
+    --shadow-accent: 0 8px 24px rgba(163, 230, 53, 0.24);
 }
 
 *,
@@ -51,8 +59,8 @@ body {
     font-family: "Barlow Semi Condensed", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg-main);
     background-image:
-        radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.12), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.08), transparent 38%),
+        radial-gradient(ellipse 75% 45% at 12% -5%, rgba(163, 230, 53, 0.11), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 92% 6%, rgba(6, 182, 212, 0.09), transparent 52%),
         linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 100%);
     color: var(--text-main);
     line-height: 1.5;
@@ -63,7 +71,7 @@ body {
 }
 
 .mb-seccion {
-    margin-bottom: 1.6rem;
+    margin-bottom: 1.65rem;
 }
 
 .texto-muted {
@@ -74,7 +82,7 @@ body {
 .estado-texto {
     text-align: center;
     color: var(--text-muted);
-    padding: 1.75rem 1rem;
+    padding: 1.85rem 1rem;
     font-size: 0.95rem;
 }
 
@@ -92,10 +100,10 @@ body {
     justify-content: space-between;
     gap: 1rem 1.5rem;
     padding: 0.95rem 2rem;
-    background-color: rgba(14, 16, 22, 0.92);
-    backdrop-filter: blur(10px);
+    background-color: rgba(7, 10, 15, 0.88);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .header::after {
@@ -105,7 +113,7 @@ body {
     right: 0;
     bottom: -1px;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-secondary), transparent 85%);
+    background: linear-gradient(90deg, var(--accent), var(--blue), transparent 88%);
 }
 
 .brand {
@@ -117,15 +125,15 @@ body {
 .brand-tag {
     font-size: 0.7rem;
     font-weight: 800;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent-secondary);
+    color: var(--accent);
 }
 
 .brand h1 {
-    font-size: 1.6rem;
+    font-size: 1.62rem;
     font-weight: 900;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: #ffffff;
 }
@@ -135,12 +143,12 @@ body {
     color: var(--text-muted);
     background-color: var(--bg-card);
     border: 1px solid var(--border-strong);
-    padding: 0.38rem 0.9rem;
+    padding: 0.38rem 0.92rem;
     border-radius: 999px;
 }
 
 .header-sub strong {
-    color: #ffffff;
+    color: var(--accent);
     font-weight: 800;
 }
 
@@ -154,11 +162,11 @@ body {
 .nav a {
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 0.48rem 0.9rem;
+    padding: 0.5rem 0.92rem;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
@@ -182,9 +190,9 @@ body {
 
 .section-title,
 h2 {
-    font-size: 1.2rem;
+    font-size: 1.18rem;
     font-weight: 800;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-main);
     margin-bottom: 1rem;
@@ -197,10 +205,10 @@ h2 {
 .card-perfil,
 .card-macros {
     position: relative;
-    background-color: var(--bg-card);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 45%), var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.4rem;
+    padding: 1.45rem;
     box-shadow: var(--shadow-card);
     transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
@@ -224,17 +232,17 @@ h2 {
 
 button {
     font-family: inherit;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    padding: 0.62rem 1.05rem;
+    padding: 0.62rem 1.08rem;
     cursor: pointer;
     color: var(--text-main);
-    background-color: #232732;
-    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    background-color: var(--bg-elevated);
+    transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
 }
 
 button:hover:not(:disabled) {
@@ -252,14 +260,14 @@ button:disabled {
 }
 
 .btn-primario {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: var(--accent-ink);
     box-shadow: var(--shadow-accent);
 }
 
 .btn-primario:hover:not(:disabled) {
-    filter: brightness(1.08);
-    box-shadow: 0 10px 26px rgba(225, 29, 72, 0.4);
+    filter: brightness(1.07);
+    box-shadow: 0 10px 28px rgba(163, 230, 53, 0.36);
 }
 
 .btn-secundario {
@@ -275,8 +283,8 @@ button:disabled {
 
 .btn-borrar {
     background-color: var(--red-soft);
-    border-color: rgba(239, 68, 68, 0.45);
-    color: #fca5a5;
+    border-color: rgba(244, 63, 94, 0.45);
+    color: #fda4af;
 }
 
 .btn-borrar:hover:not(:disabled) {
@@ -306,7 +314,7 @@ button:disabled {
     align-items: center;
     text-align: center;
     gap: 0.8rem;
-    padding: 1.85rem 1.3rem;
+    padding: 1.9rem 1.35rem;
     cursor: pointer;
     overflow: hidden;
 }
@@ -318,8 +326,8 @@ button:disabled {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-    opacity: 0.75;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    opacity: 0.7;
     transition: opacity 0.18s ease;
 }
 
@@ -327,7 +335,7 @@ button:disabled {
     background-color: var(--bg-card-hover);
     border-color: var(--accent);
     transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
 }
 
 .card-perfil:hover::before {
@@ -341,30 +349,30 @@ button:disabled {
 }
 
 .perfil-codigo {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
-    color: var(--accent-secondary);
-    background-color: rgba(249, 115, 22, 0.14);
-    border: 1px solid rgba(249, 115, 22, 0.3);
-    padding: 0.22rem 0.7rem;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid rgba(163, 230, 53, 0.32);
+    padding: 0.22rem 0.72rem;
     border-radius: 999px;
 }
 
 .avatar-circulo {
-    width: 70px;
-    height: 70px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 1.4rem;
     font-weight: 900;
     letter-spacing: 0.04em;
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-    border: 2px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    color: var(--accent-ink);
+    background: linear-gradient(135deg, var(--accent), #4d7c0f);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease;
 }
 
@@ -373,13 +381,13 @@ button:disabled {
 }
 
 .card-perfil:nth-child(2) .avatar-circulo {
-    background: linear-gradient(135deg, #7a1734, #da849b);
-    color: #f3e7ea;
+    background: linear-gradient(135deg, #06b6d4, #0369a1);
+    color: #ecfeff;
 }
 
 .card-perfil:nth-child(3) .avatar-circulo {
-    background: linear-gradient(135deg, #d97706, #fbbf24);
-    color: #111113;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #111827;
 }
 
 /* Overlay de modales */
@@ -391,8 +399,8 @@ button:disabled {
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
+    background-color: rgba(2, 6, 12, 0.84);
+    backdrop-filter: blur(6px);
 }
 
 .card-login {
@@ -403,7 +411,7 @@ button:disabled {
     border-top: 4px solid var(--accent);
     border-radius: var(--radius);
     padding: 1.75rem;
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72);
+    box-shadow: 0 26px 58px rgba(0, 0, 0, 0.78);
     animation: modalEntrada 0.18s ease-out;
 }
 
@@ -486,9 +494,9 @@ button:disabled {
 }
 
 .mensaje-error {
-    color: #fca5a5;
+    color: #fda4af;
     background-color: var(--red-soft);
-    border: 1px solid rgba(239, 68, 68, 0.35);
+    border: 1px solid rgba(244, 63, 94, 0.4);
     border-radius: var(--radius-sm);
     padding: 0.55rem 0.75rem;
     font-size: 0.86rem;
@@ -527,16 +535,16 @@ button:disabled {
 }
 
 .kpi-titulo {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.11em;
     color: var(--text-muted);
     margin-bottom: 0.35rem;
 }
 
 .kpi-valor {
-    font-size: 1.55rem;
+    font-size: 1.58rem;
     font-weight: 900;
     letter-spacing: -0.01em;
     margin-bottom: 0.8rem;
@@ -561,12 +569,12 @@ button:disabled {
     height: 100%;
     width: 0%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    background: linear-gradient(90deg, #65a30d, var(--accent));
     transition: width 0.35s ease;
 }
 
 .card-kpi:nth-child(2) .barra-relleno {
-    background: linear-gradient(90deg, #16a34a, var(--green));
+    background: linear-gradient(90deg, #059669, var(--green));
 }
 
 .card-kpi:nth-child(3) .barra-relleno {
@@ -574,7 +582,7 @@ button:disabled {
 }
 
 .card-kpi:nth-child(4) .barra-relleno {
-    background: linear-gradient(90deg, #0284c7, var(--blue));
+    background: linear-gradient(90deg, #0891b2, var(--blue));
 }
 
 /* ==========================================================================
@@ -583,9 +591,9 @@ button:disabled {
 
 .panel-grid {
     display: grid;
-    grid-template-columns: minmax(310px, 1fr) minmax(330px, 1.15fr);
-    gap: 1.35rem;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
 }
 
 @media (max-width: 900px) {
@@ -673,19 +681,19 @@ button:disabled {
 .dia-verde {
     background-color: var(--green-soft);
     border-color: var(--green);
-    color: #86efac;
+    color: #6ee7b7;
 }
 
 .dia-rojo {
     background-color: var(--red-soft);
     border-color: var(--red);
-    color: #fca5a5;
+    color: #fda4af;
 }
 
 .dia-azul {
     background-color: var(--blue-soft);
     border-color: var(--blue);
-    color: #7dd3fc;
+    color: #67e8f9;
 }
 
 .dia-seleccionado {
@@ -740,19 +748,19 @@ button:disabled {
 
 .btn-estado.verde {
     background-color: var(--green-soft);
-    border-color: rgba(34, 197, 94, 0.55);
-    color: #86efac;
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #6ee7b7;
 }
 
 .btn-estado.verde:hover:not(:disabled) {
     background-color: var(--green);
-    color: #09160d;
+    color: #052e22;
 }
 
 .btn-estado.rojo {
     background-color: var(--red-soft);
-    border-color: rgba(239, 68, 68, 0.55);
-    color: #fca5a5;
+    border-color: rgba(244, 63, 94, 0.55);
+    color: #fda4af;
 }
 
 .btn-estado.rojo:hover:not(:disabled) {
@@ -762,13 +770,13 @@ button:disabled {
 
 .btn-estado.azul {
     background-color: var(--blue-soft);
-    border-color: rgba(56, 189, 248, 0.55);
-    color: #7dd3fc;
+    border-color: rgba(6, 182, 212, 0.55);
+    color: #67e8f9;
 }
 
 .btn-estado.azul:hover:not(:disabled) {
     background-color: var(--blue);
-    color: #07131a;
+    color: #04242b;
 }
 
 form {
@@ -789,9 +797,9 @@ form {
 
 label {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
     margin-bottom: 0.35rem;
@@ -883,7 +891,7 @@ select:focus {
 }
 
 .resumen-macros-dia strong {
-    color: #ffffff;
+    color: var(--accent);
     font-weight: 800;
 }
 
@@ -944,70 +952,8 @@ td button:last-child {
    SIMETRÍA DE COLUMNAS EN PANEL GENERAL & BARRAS DE MACROS
    ========================================================================== */
 
-.panel-grid {
-    align-items: stretch;
-}
-
 .panel-grid > section,
 .panel-grid > article,
-.panel-macros,
-.card-macros {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 100%;
-}
-
-/* Barras de macronutrientes más visibles y simétricas */
-.panel-grid .barra-fondo,
-.panel-grid [class*="barra-track"],
-.panel-grid [class*="progress-track"],
-.panel-grid [class*="barra-bg"],
-.card-macros .barra-fondo,
-.card-macros [class*="barra-track"],
-.card-macros [class*="progress-track"],
-.card-macros [class*="barra-bg"] {
-    height: 16px;
-    border-radius: 999px;
-    background-color: var(--bg-input);
-    border: 1px solid var(--border-strong);
-    margin-top: 0.45rem;
-    margin-bottom: 1.1rem;
-}
-
-.panel-grid .barra-relleno,
-.panel-grid [class*="barra-fill"],
-.panel-grid [class*="progress-fill"],
-.panel-grid [class*="barra-bar"],
-.card-macros .barra-relleno,
-.card-macros [class*="barra-fill"],
-.card-macros [class*="progress-fill"],
-.card-macros [class*="barra-bar"] {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-}
-
-/* ==========================================================================
-   MACRONUTRIENTES DEL DÍA SIMÉTRICO AL CALENDARIO
-   ========================================================================== */
-
-.panel-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: stretch;
-}
-
-@media (max-width: 900px) {
-    .panel-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Hace que la columna izquierda de macros tenga la misma caja que el calendario */
-.panel-grid > section:first-child,
-.panel-grid > article:first-child,
 .panel-macros,
 .card-macros {
     display: flex;
@@ -1022,10 +968,7 @@ td button:last-child {
     min-height: 100%;
 }
 
-/* ==========================================================================
-   BARRAS DE MACROS LIMPIAS (SIN AFECTAR SVG / CANVAS / CÍRCULOS)
-   ========================================================================== */
-
+/* Barras de macros limpias (sin afectar SVG / CANVAS / círculos) */
 .panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-fondo"],
 .panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-track"],
 .panel-grid > *:first-child :not(svg):not(canvas)[class*="progress-track"],
@@ -1045,10 +988,13 @@ td button:last-child {
 
 .panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-relleno"],
 .panel-grid > *:first-child :not(svg):not(canvas)[class*="barra-fill"],
-.panel-grid > *:first-child :not(svg):not(canvas)[class*="progress-fill"] {
+.panel-grid > *:first-child :not(svg):not(canvas)[class*="progress-fill"],
+.card-macros :not(svg):not(canvas)[class*="barra-relleno"],
+.card-macros :not(svg):not(canvas)[class*="barra-fill"],
+.card-macros :not(svg):not(canvas)[class*="progress-fill"] {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    background: linear-gradient(90deg, #65a30d, var(--accent));
 }
 
 /* ==========================================================================
