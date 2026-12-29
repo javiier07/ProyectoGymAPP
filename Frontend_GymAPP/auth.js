@@ -174,33 +174,34 @@ async function crearUsuario(event) {
 
     const URL = `${API_BASE}/usuarios`;
     const errorEl = document.getElementById('mensaje-error-crear-perfil');
-    const perfilCodigo = document.getElementById('nuevo-perfil-codigo').value.trim().toLowerCase();
-    const pin = document.getElementById('nuevo-pin').value.trim();
-    const nombre = document.getElementById('nuevo-nombre').value.trim();
-    const apodo = document.getElementById('nuevo-apodo').value.trim();
-    const pesoKg = Number(document.getElementById('nuevo-peso').value);
-    const metaDiasSemana = Number(document.getElementById('nuevo-dias-semana').value);
-    const objetivoKcal = Number(document.getElementById('nuevo-kcal').value);
-    const metaProteinaG = Number(document.getElementById('nuevo-proteina').value);
-    const metaCarbosG = Number(document.getElementById('nuevo-carbos').value);
-    const metaGrasasG = Number(document.getElementById('nuevo-grasas').value);
-    const estado = document.getElementById('nuevo-estado').value;
-
-    const body = {
-        perfilCodigo,
-        pin,
-        nombre,
-        apodo: apodo || nombre,
-        pesoKg,
-        objetivoKcal,
-        metaProteinaG,
-        metaCarbosG,
-        metaGrasasG,
-        metaDiasSemana,
-        estado
-    };
 
     try {
+        const perfilCodigo = document.getElementById('nuevo-perfil-codigo').value.trim().toLowerCase();
+        const pin = document.getElementById('nuevo-pin').value.trim();
+        const nombre = document.getElementById('nuevo-nombre').value.trim();
+        const apodo = document.getElementById('nuevo-apodo').value.trim();
+        const pesoKg = Number(document.getElementById('nuevo-peso').value);
+        const metaDiasSemana = Number(document.getElementById('nuevo-dias-semana').value);
+        const objetivoKcal = Number(document.getElementById('nuevo-kcal').value);
+        const metaProteinaG = Number(document.getElementById('nuevo-proteina').value);
+        const metaCarbosG = Number(document.getElementById('nuevo-carbos').value);
+        const metaGrasasG = Number(document.getElementById('nuevo-grasas').value);
+        const estado = document.getElementById('nuevo-estado').value.trim().toLowerCase();
+
+        const body = {
+            perfilCodigo,
+            pin,
+            nombre,
+            apodo: apodo || nombre,
+            pesoKg,
+            objetivoKcal,
+            metaProteinaG,
+            metaCarbosG,
+            metaGrasasG,
+            metaDiasSemana,
+            estado
+        };
+
         const response = await fetch(URL, {
             method: 'POST',
             headers: {
@@ -209,13 +210,13 @@ async function crearUsuario(event) {
             body: JSON.stringify(body)
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
-        if (data.success === true) {
+        if (response.ok && data.success === true) {
             cerrarModalCrearPerfil();
-            obtenerPerfiles();
+            await obtenerPerfiles();
         } else {
-            const mensaje = data.error || data.message || 'No se pudo crear el usuario';
+            const mensaje = data.error || data.message || `No se pudo crear el usuario (HTTP ${response.status})`;
             if (errorEl) {
                 errorEl.textContent = mensaje;
                 errorEl.classList.remove('oculto');
@@ -225,11 +226,12 @@ async function crearUsuario(event) {
         }
     } catch (error) {
         console.error(error);
+        const mensaje = error?.message || 'Error de conexión con el servidor';
         if (errorEl) {
-            errorEl.textContent = 'Error de conexión con el servidor';
+            errorEl.textContent = mensaje;
             errorEl.classList.remove('oculto');
         } else {
-            alert('Error de conexión con el servidor');
+            alert(mensaje);
         }
     }
 }
